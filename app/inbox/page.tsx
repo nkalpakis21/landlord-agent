@@ -35,8 +35,11 @@ export default async function InboxPage() {
       classifications (
         type,
         urgency,
+        risk_level,
         reasoning,
-        suggested_reply
+        suggested_reply,
+        suggested_resolution,
+        needs_more_context
       )
     `
     )
@@ -87,7 +90,10 @@ export default async function InboxPage() {
                   summary={c?.reasoning ?? email.body?.slice(0, 200) ?? ""}
                   type={c?.type ?? "other"}
                   urgency={c?.urgency ?? "low"}
+                  riskLevel={c?.risk_level}
                   suggestedReplyPreview={c?.suggested_reply}
+                  suggestedResolutionPreview={c?.suggested_resolution}
+                  needsMoreContext={c?.needs_more_context}
                   receivedAt={email.received_at}
                 />
               );

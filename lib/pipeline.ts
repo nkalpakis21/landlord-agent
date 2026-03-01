@@ -58,6 +58,11 @@ export async function processEmailsForUser(userId: string, refreshToken: string)
       suggested_reply: classification.suggested_reply,
       reasoning: classification.reasoning,
       deadline: classification.deadline ? new Date(classification.deadline).toISOString() : null,
+      risk_level: classification.risk_level,
+      needs_more_context: classification.needs_more_context,
+      context_to_request: classification.context_to_request,
+      can_suggest_resolution: classification.can_suggest_resolution,
+      suggested_resolution: classification.suggested_resolution,
     });
 
     let newStatus = "new";

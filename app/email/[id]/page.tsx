@@ -36,7 +36,12 @@ export default async function EmailDetailPage({
         confidence,
         suggested_reply,
         reasoning,
-        deadline
+        deadline,
+        risk_level,
+        needs_more_context,
+        context_to_request,
+        can_suggest_resolution,
+        suggested_resolution
       )
     `
     )
@@ -71,6 +76,11 @@ export default async function EmailDetailPage({
               suggestedReply: c.suggested_reply,
               reasoning: c.reasoning,
               deadline: c.deadline,
+              riskLevel: c.risk_level,
+              needsMoreContext: c.needs_more_context,
+              contextToRequest: c.context_to_request,
+              canSuggestResolution: c.can_suggest_resolution,
+              suggestedResolution: c.suggested_resolution,
             }
           : null
       }

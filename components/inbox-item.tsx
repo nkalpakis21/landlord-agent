@@ -7,7 +7,10 @@ interface InboxItemProps {
   summary: string;
   type: string;
   urgency: string;
+  riskLevel?: string | null;
   suggestedReplyPreview?: string | null;
+  suggestedResolutionPreview?: string | null;
+  needsMoreContext?: boolean;
   receivedAt: string;
 }
 
@@ -18,7 +21,10 @@ export function InboxItem({
   summary,
   type,
   urgency,
+  riskLevel,
   suggestedReplyPreview,
+  suggestedResolutionPreview,
+  needsMoreContext,
   receivedAt,
 }: InboxItemProps) {
   return (
@@ -52,8 +58,23 @@ export function InboxItem({
             >
               {urgency}
             </span>
+            {riskLevel === "high" && (
+              <span className="rounded bg-red-200 px-2 py-0.5 text-xs text-red-800 dark:bg-red-900/50 dark:text-red-300">
+                High risk
+              </span>
+            )}
+            {needsMoreContext && (
+              <span className="rounded bg-blue-200 px-2 py-0.5 text-xs text-blue-800 dark:bg-blue-900/50 dark:text-blue-300">
+                Needs context
+              </span>
+            )}
           </div>
-          {suggestedReplyPreview && (
+          {suggestedResolutionPreview && (
+            <p className="mt-2 line-clamp-1 text-xs text-green-700 dark:text-green-400">
+              Resolution: {suggestedResolutionPreview}
+            </p>
+          )}
+          {suggestedReplyPreview && !suggestedResolutionPreview && (
             <p className="mt-2 line-clamp-1 text-xs italic text-zinc-500 dark:text-zinc-400">
               Suggested: {suggestedReplyPreview}
             </p>

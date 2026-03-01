@@ -16,4 +16,9 @@ export interface ClassificationResult {
   suggested_reply: string | null;
   reasoning: string;
   deadline: string | null;
+  risk_level: "low" | "medium" | "high";
+  needs_more_context: boolean;
+  context_to_request: string | null;
+  can_suggest_resolution: boolean;
+  suggested_resolution: string | null;
 }

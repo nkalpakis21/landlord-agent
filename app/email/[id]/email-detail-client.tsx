@@ -13,6 +13,11 @@ interface Classification {
   suggestedReply: string | null;
   reasoning: string;
   deadline: string | null;
+  riskLevel: string | null;
+  needsMoreContext: boolean;
+  contextToRequest: string | null;
+  canSuggestResolution: boolean;
+  suggestedResolution: string | null;
 }
 
 interface EmailDetailClientProps {
@@ -35,9 +40,12 @@ export function EmailDetailClient({
   classification,
 }: EmailDetailClientProps) {
   const router = useRouter();
-  const [replyText, setReplyText] = useState(
-    classification?.suggestedReply ?? ""
-  );
+  const [replyText, setReplyText] = useState(() => {
+    if (classification?.needsMoreContext && classification?.suggestedReply) {
+      return classification.suggestedReply;
+    }
+    return classification?.suggestedReply ?? "";
+  });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -131,12 +139,45 @@ export function EmailDetailClient({
                 >
                   {classification.urgency}
                 </span>
+                {classification.riskLevel === "high" && (
+                  <span className="rounded bg-red-200 px-2 py-1 text-sm font-medium text-red-800 dark:bg-red-900/50 dark:text-red-300">
+                    High risk – manual intervention required
+                  </span>
+                )}
+                {classification.needsMoreContext && (
+                  <span className="rounded bg-blue-200 px-2 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-300">
+                    Needs more context from tenant
+                  </span>
+                )}
               </div>
               <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
                 {classification.reasoning}
               </p>
+              {classification.needsMoreContext && classification.contextToRequest && (
+                <div className="mt-2 rounded border border-blue-200 bg-blue-50 p-3 dark:border-blue-800 dark:bg-blue-900/20">
+                  <p className="text-sm font-medium text-blue-800 dark:text-blue-300">
+                    Context to request:
+                  </p>
+                  <p className="mt-1 text-sm text-blue-700 dark:text-blue-400">
+                    {classification.contextToRequest}
+                  </p>
+                </div>
+              )}
+              {classification.suggestedResolution && classification.riskLevel !== "high" && (
+                <div className="mt-2 rounded border border-green-200 bg-green-50 p-3 dark:border-green-800 dark:bg-green-900/20">
+                  <p className="text-sm font-medium text-green-800 dark:text-green-300">
+                    Suggested resolution
+                  </p>
+                  <p className="mt-1 text-sm text-green-700 dark:text-green-400">
+                    {classification.suggestedResolution}
+                  </p>
+                  <p className="mt-2 text-xs text-green-600 dark:text-green-500">
+                    Review and decide whether to share this with the tenant or escalate to a professional.
+                  </p>
+                </div>
+              )}
               {classification.deadline && (
-                <p className="mt-1 text-sm text-zinc-500">
+                <p className="mt-2 text-sm text-zinc-500">
                   Deadline: {new Date(classification.deadline).toLocaleString()}
                 </p>
               )}
